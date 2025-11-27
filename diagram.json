@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "author": "Sistema Acuario Automatizado",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-mega", "id": "mega", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-ds1307", "id": "rtc", "top": -130.2, "left": 192.1, "attrs": {} },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd",
+      "top": -200,
+      "left": 374.4,
+      "attrs": { "pins": "i2c" }
+    },
+    { "type": "wokwi-dht22", "id": "dht", "top": 461.1, "left": 148.2, "attrs": {} },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr",
+      "top": 214.4,
+      "left": -47.2,
+      "attrs": {}
+    },
+    { "type": "wokwi-hc-sr04", "id": "ultrasonic", "top": 327.9, "left": 120.7, "attrs": {} },
+    { "type": "wokwi-relay-module", "id": "relay1", "top": -48, "left": 595.2, "attrs": {} },
+    { "type": "wokwi-relay-module", "id": "relay2", "top": 48, "left": 595.2, "attrs": {} },
+    { "type": "wokwi-relay-module", "id": "relay3", "top": 144.2, "left": 595.2, "attrs": {} },
+    { "type": "wokwi-servo", "id": "servo", "top": 240, "left": 595.2, "attrs": {} },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": -51.6,
+      "left": 810.2,
+      "attrs": { "color": "white", "label": "CALENTADOR" }
+    },
+    { "type": "wokwi-resistor", "id": "r1", "top": 9.6, "left": 816, "attrs": { "value": "220" } },
+    { "type": "wokwi-led", "id": "led2", "top": 92.4, "left": 810.2, "attrs": { "color": "red", "label": "LUCES" } },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 153.6,
+      "left": 816,
+      "attrs": { "value": "220" }
+    },
+    { "type": "wokwi-led", "id": "led3", "top": 236.4, "left": 810.2, "attrs": { "color": "blue", "label": "BOMBA" } },
+    {
+      "type": "wokwi-resistor",
+      "id": "r3",
+      "top": 297.6,
+      "left": 816,
+      "attrs": { "value": "220" }
+    }
+  ],
+  "connections": [
+    [ "mega:5V", "rtc:5V", "red", [ "v0" ] ],
+    [ "mega:GND.1", "rtc:GND", "black", [ "v0" ] ],
+    [ "mega:20", "rtc:SDA", "blue", [ "v0" ] ],
+    [ "mega:21", "rtc:SCL", "green", [ "v0" ] ],
+    [ "mega:5V", "lcd:VCC", "red", [ "v0" ] ],
+    [ "mega:GND.2", "lcd:GND", "black", [ "v0" ] ],
+    [ "mega:20", "lcd:SDA", "blue", [ "v0" ] ],
+    [ "mega:21", "lcd:SCL", "green", [ "v0" ] ],
+    [ "mega:5V", "dht:VCC", "red", [ "v0" ] ],
+    [ "mega:GND.3", "dht:GND", "black", [ "v0" ] ],
+    [ "mega:2", "dht:SDA", "yellow", [ "v0" ] ],
+    [ "mega:5V", "ldr:VCC", "red", [ "v0" ] ],
+    [ "mega:GND.4", "ldr:GND", "black", [ "v0" ] ],
+    [ "mega:A0", "ldr:AO", "orange", [ "v0" ] ],
+    [ "mega:5V", "ultrasonic:VCC", "red", [ "v0" ] ],
+    [ "mega:GND.5", "ultrasonic:GND", "black", [ "v0" ] ],
+    [ "mega:3", "ultrasonic:TRIG", "purple", [ "v0" ] ],
+    [ "mega:4", "ultrasonic:ECHO", "cyan", [ "v0" ] ],
+    [ "mega:5V", "relay1:VCC", "red", [ "v0" ] ],
+    [ "mega:GND.6", "relay1:GND", "black", [ "v0" ] ],
+    [ "mega:5", "relay1:IN", "magenta", [ "v0" ] ],
+    [ "mega:5V", "relay2:VCC", "red", [ "v0" ] ],
+    [ "mega:GND.7", "relay2:GND", "black", [ "v0" ] ],
+    [ "mega:6", "relay2:IN", "magenta", [ "v0" ] ],
+    [ "mega:5V", "relay3:VCC", "red", [ "v0" ] ],
+    [ "mega:GND.8", "relay3:GND", "black", [ "v0" ] ],
+    [ "mega:7", "relay3:IN", "magenta", [ "v0" ] ],
+    [ "mega:5V", "servo:V+", "red", [ "v0" ] ],
+    [ "mega:GND.9", "servo:GND", "black", [ "v0" ] ],
+    [ "mega:9", "servo:PWM", "orange", [ "v0" ] ],
+    
+    ["mega:5V", "relay1:COM", "red", ["v0"]],
+    ["relay1:NO", "led1:A", "red", ["v0"]],
+    ["led1:C", "r1:1", "green", ["v0"]],
+    ["r1:2", "mega:GND.10", "black", ["v0"]],
+    
+    ["mega:5V", "relay2:COM", "red", ["v0"]],
+    ["relay2:NO", "led2:A", "red", ["v0"]],
+    ["led2:C", "r2:1", "green", ["v0"]],
+    ["r2:2", "mega:GND.11", "black", ["v0"]],
+    
+    ["mega:5V", "relay3:COM", "red", ["v0"]],
+    ["relay3:NO", "led3:A", "blue", ["v0"]],
+    ["led3:C", "r3:1", "green", ["v0"]],
+    ["r3:2", "mega:GND.12", "black", ["v0"]]
+  ],
+  "dependencies": {}
+}
